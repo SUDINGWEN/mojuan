@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mojuan
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MOJUAN_PASSWORD
+        sync: false          # 部署时在 Render 里填：网页访问口令
+      - key: MOJUAN_AI_API_KEY
+        sync: false          # 部署时在 Render 里填：AI 接口的 key
+      - key: MOJUAN_AI_BASE_URL
+        value: https://maas.qianwenaiapi.com/compatible-mode/v1
+      - key: MOJUAN_AI_MODEL
+        value: deepseek-v4.1-flash
